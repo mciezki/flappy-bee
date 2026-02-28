@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bmncgu6o6xpwd"]
+
+[ext_resource type="Script" uid="uid://cgruqedl4h3fa" path="res://scripts/pipes.gd" id="1_3ahhd"]
+[ext_resource type="Texture2D" uid="uid://dswv10c2q2dum" path="res://assets/images/objects/upper_wood.png" id="2_v53nb"]
+[ext_resource type="Texture2D" uid="uid://c2dpkdybg3pc5" path="res://assets/images/objects/bottom_wood.png" id="3_c66uf"]
+[ext_resource type="AudioStream" uid="uid://cdd48d1iwmtqp" path="res://assets/sfx/pickupCoin.wav" id="3_prsvi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ahhd"]
+size = Vector2(128, 512)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prsvi"]
+size = Vector2(24, 192)
+
+[node name="Pipes" type="StaticBody2D" unique_id=1365883195]
+collision_layer = 2
+script = ExtResource("1_3ahhd")
+
+[node name="Upper" type="Sprite2D" parent="." unique_id=560640224]
+position = Vector2(0, -63.99999)
+texture = ExtResource("2_v53nb")
+
+[node name="Bottom" type="Sprite2D" parent="." unique_id=983411897]
+position = Vector2(0, 640.00006)
+texture = ExtResource("3_c66uf")
+
+[node name="UpperCollision" type="CollisionShape2D" parent="." unique_id=457624362]
+position = Vector2(0, -64)
+shape = SubResource("RectangleShape2D_3ahhd")
+
+[node name="BottomCollision" type="CollisionShape2D" parent="." unique_id=599838863]
+position = Vector2(0, 640)
+shape = SubResource("RectangleShape2D_3ahhd")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1288336134]
+rect = Rect2(-64, -320, 128, 1216)
+
+[node name="CrossingPoint" type="Area2D" parent="." unique_id=1794324796]
+position = Vector2(80, 200)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CrossingPoint" unique_id=272388071]
+position = Vector2(-4, 88)
+shape = SubResource("RectangleShape2D_prsvi")
+
+[node name="scoreSfx" type="AudioStreamPlayer2D" parent="." unique_id=192259691]
+stream = ExtResource("3_prsvi")
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="body_entered" from="CrossingPoint" to="." method="_on_crossing_point_body_entered"]

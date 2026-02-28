@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://chhi6l5rxi127"]
+
+[ext_resource type="Script" uid="uid://qf445l16joau" path="res://scripts/hud.gd" id="1_ahhtf"]
+
+[sub_resource type="SystemFont" id="SystemFont_toqtt"]
+font_weight = 700
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahhtf"]
+bg_color = Color(0.75084865, 0.56953955, 0.050818168, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8914746, 0.793365, 0.5159045, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.84313726)
+shadow_size = 2
+
+[node name="HUD" type="CanvasLayer" unique_id=813577963]
+script = ExtResource("1_ahhtf")
+
+[node name="Points" type="Label" parent="." unique_id=1865342383]
+offset_right = 137.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.92941177)
+theme_override_colors/font_shadow_color = Color(0.37778974, 0.2788214, 0.0639709, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_toqtt")
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+
+[node name="RetryContainer" type="Control" parent="." unique_id=1936181136]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = 52.0
+offset_right = 16.0
+offset_bottom = 92.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="BestScore" type="Label" parent="RetryContainer" unique_id=549464131]
+layout_mode = 0
+offset_left = -112.0
+offset_top = -96.0
+offset_right = 156.0
+offset_bottom = -29.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.92941177)
+theme_override_colors/font_shadow_color = Color(0.37778974, 0.2788214, 0.0639709, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_toqtt")
+theme_override_font_sizes/font_size = 48
+text = "Best: 0"
+horizontal_alignment = 1
+
+[node name="CurrentScore" type="Label" parent="RetryContainer" unique_id=1015839585]
+layout_mode = 0
+offset_left = -160.0
+offset_top = -160.0
+offset_right = 186.0
+offset_bottom = -93.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.92941177)
+theme_override_colors/font_shadow_color = Color(0.37778974, 0.2788214, 0.0639709, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_toqtt")
+theme_override_font_sizes/font_size = 48
+text = "Current: 0 "
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="RetryContainer" unique_id=499168270]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -66.0
+offset_top = -37.5
+offset_right = 66.0
+offset_bottom = 37.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8166602, 0.8767456, 0.9982168, 1)
+theme_override_constants/align_to_largest_stylebox = 0
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_ahhtf")
+text = "Retry"
+
+[node name="MainMenu" type="Control" parent="." unique_id=116527424]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="FlappyText" type="Label" parent="MainMenu" unique_id=1632736157]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -124.0
+offset_right = 24.0
+offset_bottom = -57.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.99999934, 0.9908877, 0.49601853, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "Flappy"
+
+[node name="BeeText" type="Label" parent="MainMenu" unique_id=2120877338]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 32.0
+offset_top = -124.0
+offset_right = 119.0
+offset_bottom = -57.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "Bee"
+
+[node name="StartButton" type="Button" parent="MainMenu" unique_id=290134563]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -66.0
+offset_top = -37.5
+offset_right = 66.0
+offset_bottom = 37.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8166602, 0.8767456, 0.9982168, 1)
+theme_override_constants/align_to_largest_stylebox = 0
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_ahhtf")
+text = "Start"
+
+[connection signal="pressed" from="RetryContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="MainMenu/StartButton" to="." method="_on_start_button_pressed"]
